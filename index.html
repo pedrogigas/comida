@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proteínas e calorias diárias v26</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--panel:#f3f3f3;--ink:#252a30;--muted:#676d74;--blue:#e8edf2;--field:#f7f7f7;--accent:#344f68}
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;font-size:14px;max-width:1030px;margin:28px auto;padding:0 20px 40px;color:var(--ink);background:var(--bg)}
+h2{font-size:22px;margin:0 0 17px;font-weight:700}
+h3{font-size:15px;font-weight:700;margin:0 0 12px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.top label,.actions label{display:flex;align-items:center;gap:7px;cursor:pointer}
+#peso{width:94px;padding:7px 8px;background:var(--blue);border:0;border-radius:5px;font-size:14px}
+.section-heading{margin:19px 0 10px;font-weight:700;font-size:15px}
+.meal-panel,.category,.activity-section{background:var(--panel);border-radius:10px;padding:13px 15px;margin:8px 0}
+.meal-panel{padding-bottom:14px}
+.meal-options{display:flex;gap:7px;flex-wrap:wrap}
+.meal-choice{position:relative;display:inline-flex;cursor:pointer}
+.meal-choice input{position:absolute;opacity:0;pointer-events:none}
+.meal-choice span{background:#fff;border:1px solid #d4d9dd;border-radius:8px;padding:9px 12px;display:inline-block;line-height:1.2;font-weight:600}
+.meal-choice input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
+.meal-choice input:focus-visible+span{outline:3px solid #8bb4ed;outline-offset:2px}
+.food-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.food-column{display:flex;flex-direction:column;gap:5px;min-width:0}
+.food-row{display:grid;grid-template-columns:50px 50px minmax(0,1fr);gap:5px;align-items:center;min-width:0}
+.food-row input,.activity-row input{border:0;outline:0;font:13px Arial,Helvetica,sans-serif;border-radius:4px;padding:6px 5px;min-width:0}
+.qty,.grams{text-align:center;width:100%}
+.qty,.activity-value{background:var(--blue)}
+.grams{background:#e9e9e9}
+.food-name{font-size:13px;line-height:1.3;padding:5px 6px;white-space:nowrap;overflow:hidden;text-overflow:clip;min-width:0;min-height:29px;background:var(--field);border-radius:4px}
+.activity-row{display:grid;grid-template-columns:50px 50px minmax(0,1fr);gap:5px;align-items:center;margin:5px 0;max-width:545px}
+.activity-value,.activity-empty{text-align:center;width:100%;padding:7px 5px!important}
+.activity-empty{background:transparent}
+.activity-desc{width:100%;background:var(--field)}
+.actions{margin:19px 0 12px}
+.action-buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:15px}
+.action-buttons button{font:14px Arial,sans-serif;padding:9px 16px;cursor:pointer;background:#f6f7f8;border:1px solid #aab2b9;border-radius:6px}
+.action-buttons button:first-child{background:var(--accent);color:#fff;border-color:var(--accent)}
+#resultado{width:100%;min-height:270px;box-sizing:border-box;font:14px/1.45 Arial,sans-serif;padding:11px;border:0;border-radius:7px;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background:#fff;color:#242c35}
+.result-head{font-weight:700;margin:12px 0 8px}
+.category[hidden],.food-row[hidden]{display:none!important}
+@media(max-width:750px){body{margin:17px auto;padding:0 13px 25px}.food-columns{grid-template-columns:1fr}.category,.meal-panel,.activity-section{padding:12px}.meal-choice span{padding:9px 10px}}
+</style>
+</head>
+<body>
+<h2>Proteínas e calorias diárias v26</h2>
+<div class="top">
+<label><input type="checkbox" id="novoDia"> Novo dia</label>
+<input type="text" id="peso" inputmode="decimal" placeholder="73.0Kg" aria-label="Peso">
+</div>
+<section class="meal-panel">
+  <h3>Selecionar refeição</h3>
+  <div class="meal-options"><label class="meal-choice"><input type="radio" name="refeicao" value="Pequeno-almoço" checked><span>Pequeno-almoço</span></label>
+<label class="meal-choice"><input type="radio" name="refeicao" value="Meio da manhã"><span>Meio da manhã</span></label>
+<label class="meal-choice"><input type="radio" name="refeicao" value="Almoço"><span>Almoço</span></label>
+<label class="meal-choice"><input type="radio" name="refeicao" value="Lanche"><span>Lanche</span></label>
+<label class="meal-choice"><input type="radio" name="refeicao" value="Jantar"><span>Jantar</span></label>
+<label class="meal-choice"><input type="radio" name="refeicao" value="Ceia"><span>Ceia</span></label></div>
+</section>
+<div class="section-heading">Alimentos</div>
+<section class="category" data-category="Proteína">
+  <h3>Proteína <small></small></h3>
+  <div class="food-columns">
+
+    <!-- COLUNA ESQUERDA -->
+    <div class="food-column">
+
+      <div class="food-row" data-food="f0" data-label="ovo frito">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de ovo frito">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de ovo frito">
+        <div class="food-name" title="ovo frito">ovo frito</div>
+      </div>
+      <div class="food-row" data-food="f5" data-label="bife de peru">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de bife de peru">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de bife de peru">
+        <div class="food-name" title="bife de peru">bife de peru</div>
+      </div>
+      <div class="food-row" data-food="f6" data-label="posta de salmão">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de posta de salmão">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de posta de salmão">
+        <div class="food-name" title="posta de salmão">posta de salmão</div>
+      </div>
+      <div class="food-row" data-food="f7" data-label="125g tofu (19.4g proteína)">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de 125g tofu (19.4g proteína)">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de 125g tofu (19.4g proteína)">
+        <div class="food-name" title="125g tofu (19.4g proteína)">125g tofu (19.4g proteína)</div>
+      </div>
+      <div class="food-row" data-food="f9" data-label="80g atum em lata (25g proteína)">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de 80g atum em lata (25g proteína)">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de 80g atum em lata (25g proteína)">
+        <div class="food-name" title="80g atum em lata (25g proteína)">80g atum em lata (25g proteína)</div>
+      </div>
+      <div class="food-row" data-food="f48" data-label="85g sardinhas em lata (17,85g proteína)">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de 85g sardinhas em lata (17,85g proteína)">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de 85g sardinhas em lata (17,85g proteína)">
+        <div class="food-name" title="85g sardinhas em lata (17,85g proteína)">85g sardinhas em lata (17,85g proteína)</div>
+      </div>
+      <div class="food-row" data-food="f8" data-label="camarões">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de camarões">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de camarões">
+        <div class="food-name" title="camarões">camarões</div>
+      </div>
+      <div class="food-row" data-food="f13" data-label="160g queijo fresco (12.62g proteína)">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de 160g queijo fresco (12.62g proteína)">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de 160g queijo fresco (12.62g proteína)">
+        <div class="food-name" title="160g queijo fresco (12.62g proteína)">160g queijo fresco (12.62g proteína)</div>
+      </div>
+      <div class="food-row" data-food="f46" data-label="250 ml de leite magro Mimosa Cálcio + Vitamina D (8,5g proteína - 88 kcal - 350mg cálcio - 50,3µg iodo - 2,5µg vitamina D)">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de 250 ml de leite magro Mimosa Cálcio + Vitamina D (8,5g proteína - 88 kcal - 350mg cálcio - 50,3µg iodo - 2,5µg vitamina D)">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de 250 ml de leite magro Mimosa Cálcio + Vitamina D (8,5g proteína - 88 kcal - 350mg cálcio - 50,3µg iodo - 2,5µg vitamina D)">
+        <div class="food-name" title="250 ml de leite magro Mimosa Cálcio + Vitamina D (8,5g proteína - 88 kcal - 350mg cálcio - 50,3µg iodo - 2,5µg vitamina D)">250 ml de leite magro Mimosa Cálcio + Vitamina D (8,5g proteína - 88 kcal - 350mg cálcio - 50,3µg iodo - 2,5µg vitamina D)</div>
+      </div>
+      <div class="food-row" data-food="f23" data-label="tremoços">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de tremoços">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de tremoços">
+        <div class="food-name" title="tremoços">tremoços</div>
+      </div>
+
+    </div>
+
+    <!-- COLUNA DIREITA -->
+    <div class="food-column">
+
+      <div class="food-row" data-food="f10" data-label="150g skyr natural Auchan (12g proteína - 75Kcal)">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de 150g skyr natural Auchan (12g proteína - 75Kcal)">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de 150g skyr natural Auchan (12g proteína - 75Kcal)">
+        <div class="food-name" title="150g skyr natural Auchan (12g proteína - 75Kcal)">150g skyr natural Auchan (12g proteína - 75Kcal)</div>
+      </div>
+      <div class="food-row" data-food="f11" data-label="150g skyr natural Continente (12g proteína - 76.5Kcal)">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de 150g skyr natural Continente (12g proteína - 76.5Kcal)">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de 150g skyr natural Continente (12g proteína - 76.5Kcal)">
+        <div class="food-name" title="150g skyr natural Continente (12g proteína - 76.5Kcal)">150g skyr natural Continente (12g proteína - 76.5Kcal)</div>
+      </div>
+      <div class="food-row" data-food="f12" data-label="150g skyr natural Pingo Doce (15g proteína - 73.5Kcal)">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de 150g skyr natural Pingo Doce (15g proteína - 73.5Kcal)">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de 150g skyr natural Pingo Doce (15g proteína - 73.5Kcal)">
+        <div class="food-name" title="150g skyr natural Pingo Doce (15g proteína - 73.5Kcal)">150g skyr natural Pingo Doce (15g proteína - 73.5Kcal)</div>
+      </div>
+      <div class="food-row" data-food="f1" data-label="30g Whey Cookies &amp; Cream Go Active do Pingo Doce (21g proteína - 110Kcal)">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de 30g Whey Cookies &amp; Cream Go Active do Pingo Doce (21g proteína - 110Kcal)">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de 30g Whey Cookies &amp; Cream Go Active do Pingo Doce (21g proteína - 110Kcal)">
+        <div class="food-name" title="30g Whey Cookies &amp; Cream Go Active do Pingo Doce (21g proteína - 110Kcal)">30g Whey Cookies &amp; Cream Go Active do Pingo Doce (21g proteína - 110Kcal)</div>
+      </div>
+      <div class="food-row" data-food="f2" data-label="32g bettery pure plant protein (24.81g proteína - 126.72Kcal)">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de 32g bettery pure plant protein (24.81g proteína - 126.72Kcal)">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de 32g bettery pure plant protein (24.81g proteína - 126.72Kcal)">
+        <div class="food-name" title="32g bettery pure plant protein (24.81g proteína - 126.72Kcal)">32g bettery pure plant protein (24.81g proteína - 126.72Kcal)</div>
+      </div>
+      <div class="food-row" data-food="f3" data-label="protein snack Prozis 30g (9g proteína)">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de protein snack Prozis 30g (9g proteína)">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de protein snack Prozis 30g (9g proteína)">
+        <div class="food-name" title="protein snack Prozis 30g (9g proteína)">protein snack Prozis 30g (9g proteína)</div>
+      </div>
+      <div class="food-row" data-food="f4" data-label="billion Prozis (amendoim e choc. branco) 65g (13,65g proteína)">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de billion Prozis (amendoim e choc. branco) 65g (13,65g proteína)">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de billion Prozis (amendoim e choc. branco) 65g (13,65g proteína)">
+        <div class="food-name" title="billion Prozis (amendoim e choc. branco) 65g (13,65g proteína)">billion Prozis (amendoim e choc. branco) 65g (13,65g proteína)</div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<section class="category" data-category="Vegetais">
+  <h3>Vegetais <small></small></h3>
+  <div class="food-columns">
+
+    <!-- COLUNA ESQUERDA -->
+    <div class="food-column">
+
+      <div class="food-row" data-food="f14" data-label="espinafres salteados">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de espinafres salteados">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de espinafres salteados">
+        <div class="food-name" title="espinafres salteados">espinafres salteados</div>
+      </div>
+      <div class="food-row" data-food="f18" data-label="dente de alho">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de dente de alho">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de dente de alho">
+        <div class="food-name" title="dente de alho">dente de alho</div>
+      </div>
+      <div class="food-row" data-food="f15" data-label="tomate">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de tomate">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de tomate">
+        <div class="food-name" title="tomate">tomate</div>
+      </div>
+      <div class="food-row" data-food="f19" data-label="cogumelos">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de cogumelos">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de cogumelos">
+        <div class="food-name" title="cogumelos">cogumelos</div>
+      </div>
+      <div class="food-row" data-food="f20" data-label="broculos">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de broculos">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de broculos">
+        <div class="food-name" title="broculos">broculos</div>
+      </div>
+
+      <div class="food-row" data-food="f41" data-label="cenoura">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de cenoura">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de cenoura">
+        <div class="food-name" title="cenoura">cenoura</div>
+      </div>
+      <div class="food-row" data-food="f45" data-label="rabanetes">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de rabanetes">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de rabanetes">
+        <div class="food-name" title="rabanetes">rabanetes</div>
+      </div>
+
+    </div>
+
+    <!-- COLUNA DIREITA -->
+    <div class="food-column">
+
+      <div class="food-row" data-food="f16" data-label="colher de sopa: grão">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de colher de sopa: grão">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de colher de sopa: grão">
+        <div class="food-name" title="colher de sopa: grão">colher de sopa: grão</div>
+      </div>
+      <div class="food-row" data-food="f17" data-label="colher de sopa: feijão manteiga">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de colher de sopa: feijão manteiga">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de colher de sopa: feijão manteiga">
+        <div class="food-name" title="colher de sopa: feijão manteiga">colher de sopa: feijão manteiga</div>
+      </div>
+      <div class="food-row" data-food="f22" data-label="batata doce">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de batata doce">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de batata doce">
+        <div class="food-name" title="batata doce">batata doce</div>
+      </div>
+      <div class="food-row" data-food="f21" data-label="courgete">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de courgete">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de courgete">
+        <div class="food-name" title="courgete">courgete</div>
+      </div>
+
+      <div class="food-row" data-food="f42" data-label="couve-flor">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de couve-flor">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de couve-flor">
+        <div class="food-name" title="couve-flor">couve-flor</div>
+      </div>
+      <div class="food-row" data-food="f43" data-label="pimentos vermelhos">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de pimentos vermelhos">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de pimentos vermelhos">
+        <div class="food-name" title="pimentos vermelhos">pimentos vermelhos</div>
+      </div>
+      <div class="food-row" data-food="f50" data-label="alho-francês">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de alho-francês">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de alho-francês">
+        <div class="food-name" title="alho-francês">alho-francês</div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<section class="category" data-category="Fruta">
+  <h3>Fruta <small></small></h3>
+  <div class="food-columns">
+
+    <!-- COLUNA ESQUERDA -->
+    <div class="food-column">
+
+      <div class="food-row" data-food="f25" data-label="banana">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de banana">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de banana">
+        <div class="food-name" title="banana">banana</div>
+      </div>
+      <div class="food-row" data-food="f24" data-label="abacate">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de abacate">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de abacate">
+        <div class="food-name" title="abacate">abacate</div>
+      </div>
+      <div class="food-row" data-food="f38" data-label="maçã">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de maçã">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de maçã">
+        <div class="food-name" title="maçã">maçã</div>
+      </div>
+      <div class="food-row" data-food="f39" data-label="pêra">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de pêra">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de pêra">
+        <div class="food-name" title="pêra">pêra</div>
+      </div>
+      <div class="food-row" data-food="f31" data-label="ameixa">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de ameixa">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de ameixa">
+        <div class="food-name" title="ameixa">ameixa</div>
+      </div>
+      <div class="food-row" data-food="f49" data-label="clementinas">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de clementinas">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de clementinas">
+        <div class="food-name" title="clementinas">clementinas</div>
+      </div>
+
+    </div>
+
+    <!-- COLUNA DIREITA -->
+    <div class="food-column">
+
+      <div class="food-row" data-food="f27" data-label="mirtilos">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de mirtilos">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de mirtilos">
+        <div class="food-name" title="mirtilos">mirtilos</div>
+      </div>
+      <div class="food-row" data-food="f28" data-label="framboesas">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de framboesas">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de framboesas">
+        <div class="food-name" title="framboesas">framboesas</div>
+      </div>
+      <div class="food-row" data-food="f32" data-label="uvas">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de uvas">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de uvas">
+        <div class="food-name" title="uvas">uvas</div>
+      </div>
+      <div class="food-row" data-food="f29" data-label="coco fresco">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de coco fresco">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de coco fresco">
+        <div class="food-name" title="coco fresco">coco fresco</div>
+      </div>
+      <div class="food-row" data-food="f30" data-label="figos">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de figos">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de figos">
+        <div class="food-name" title="figos">figos</div>
+      </div>
+      <div class="food-row" data-food="f26" data-label="pêssego">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de pêssego">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de pêssego">
+        <div class="food-name" title="pêssego">pêssego</div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<section class="category" data-category="Outros">
+  <h3>Outros <small></small></h3>
+  <div class="food-columns">
+
+    <!-- COLUNA ESQUERDA -->
+    <div class="food-column">
+
+      <div class="food-row" data-food="f36" data-label="colher de sopa: azeite">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de colher de sopa: azeite">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de colher de sopa: azeite">
+        <div class="food-name" title="colher de sopa: azeite">colher de sopa: azeite</div>
+      </div>
+      <div class="food-row" data-food="f40" data-label="colher de sobremesa: azeite">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de colher de sobremesa: azeite">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de colher de sobremesa: azeite">
+        <div class="food-name" title="colher de sobremesa: azeite">colher de sobremesa: azeite</div>
+      </div>
+      <div class="food-row" data-food="f37" data-label="colher de sopa: sementes de linhaça castanha moída">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de colher de sopa: sementes de linhaça castanha moída">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de colher de sopa: sementes de linhaça castanha moída">
+        <div class="food-name" title="colher de sopa: sementes de linhaça castanha moída">colher de sopa: sementes de linhaça castanha moída</div>
+      </div>
+      <div class="food-row" data-food="f35" data-label="colher de sobremesa: café liofilizado">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de colher de sobremesa: café liofilizado">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de colher de sobremesa: café liofilizado">
+        <div class="food-name" title="colher de sobremesa: café liofilizado">colher de sobremesa: café liofilizado</div>
+      </div>
+
+    </div>
+
+    <!-- COLUNA DIREITA -->
+    <div class="food-column">
+
+      <div class="food-row" data-food="f33" data-label="avelãs">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de avelãs">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de avelãs">
+        <div class="food-name" title="avelãs">avelãs</div>
+      </div>
+      <div class="food-row" data-food="f44" data-label="amêndoas">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de amêndoas">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de amêndoas">
+        <div class="food-name" title="amêndoas">amêndoas</div>
+      </div>
+      <div class="food-row" data-food="f34" data-label="10g chocolate 90% cacao">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de 10g chocolate 90% cacao">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de 10g chocolate 90% cacao">
+        <div class="food-name" title="10g chocolate 90% cacao">10g chocolate 90% cacao</div>
+      </div>
+      <div class="food-row" data-food="f47" data-label="suplemento - vitamina C Continente (500mg - 625% VRN)">
+        <input class="qty" type="text" inputmode="decimal" placeholder="n.º" aria-label="Número de suplemento - vitamina C Continente (500mg - 625% VRN)">
+        <input class="grams" type="text" inputmode="decimal" placeholder="g" aria-label="Gramas de suplemento - vitamina C Continente (500mg - 625% VRN)">
+        <div class="food-name" title="suplemento - vitamina C Continente (500mg - 625% VRN)">suplemento - vitamina C Continente (500mg - 625% VRN)</div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<section class="activity-section">
+<h3>Atividade física registada</h3>
+<div class="activity-column"><div class="activity-row"><input type="text" class="activity-value" inputmode="decimal" placeholder="min" data-act="a0-0" aria-label="Caminhada (min)"><input type="text" class="activity-value" inputmode="decimal" placeholder="km" data-act="a0-1" aria-label="Caminhada (km)"><input type="text" class="activity-desc" value="Caminhada" readonly tabindex="-1"></div>
+<div class="activity-row"><input type="text" class="activity-value" inputmode="decimal" placeholder="min" data-act="a1-0" aria-label="Natação (min)"><input type="text" class="activity-value" inputmode="decimal" placeholder="km" data-act="a1-1" aria-label="Natação (km)"><input type="text" class="activity-desc" value="Natação" readonly tabindex="-1"></div>
+<div class="activity-row"><input type="text" class="activity-value" inputmode="decimal" placeholder="h" data-act="a2-0" aria-label="Pilates (h)"><input type="text" class="activity-empty" value="" readonly tabindex="-1" aria-hidden="true"><input type="text" class="activity-desc" value="Pilates" readonly tabindex="-1"></div>
+<div class="activity-row"><input type="text" class="activity-value" inputmode="decimal" placeholder="h" data-act="a3-0" aria-label="Pilates Intenso (shibari) (h)"><input type="text" class="activity-empty" value="" readonly tabindex="-1" aria-hidden="true"><input type="text" class="activity-desc" value="Pilates Intenso (shibari)" readonly tabindex="-1"></div>
+<div class="activity-row"><input type="text" class="activity-value" inputmode="decimal" placeholder="n.º" data-act="a4-0" aria-label="5 min de alongamentos (n.º)"><input type="text" class="activity-empty" value="" readonly tabindex="-1" aria-hidden="true"><input type="text" class="activity-desc" value="5 min de alongamentos" readonly tabindex="-1"></div>
+<div class="activity-row"><input type="text" class="activity-value" inputmode="decimal" placeholder="n.º" data-act="a5-0" aria-label="Subir e descer 4 andares e meio (n.º)"><input type="text" class="activity-empty" value="" readonly tabindex="-1" aria-hidden="true"><input type="text" class="activity-desc" value="Subir e descer 4 andares e meio" readonly tabindex="-1"></div></div>
+</section>
+<div class="actions"><label><input type="checkbox" id="fechaDia"> Fecha dia e apresenta dados do dia</label></div>
+<div class="action-buttons">
+<button type="button" onclick="apresentar()">Apresentar</button>
+<button type="button" onclick="copiarResultado()">Copiar resultado</button>
+<button type="button" onclick="limpar()">Limpar</button>
+</div>
+<div class="result-head">Resultado</div>
+<textarea id="resultado" readonly wrap="soft" placeholder="Resultado..."></textarea>
+<script>
+'use strict';
+const REFEICOES=["Pequeno-almoço", "Meio da manhã", "Almoço", "Lanche", "Jantar", "Ceia"];
+const ALIMENTOS=[...document.querySelectorAll('.food-row')].map(row=>({id:row.dataset.food,descricao:row.dataset.label}));
+const POR_ID=Object.fromEntries(ALIMENTOS.map(a=>[a.id,a.descricao]));
+const vazio=()=>({selecionada:REFEICOES[0],refeicoes:{},peso:'',novoDia:false,fechaDia:false,atividade:{}});
+// Os registos ficam apenas na memória da página. Recarregar repõe tudo a zero.
+let dados=vazio();
+function inputsAlimento(row){return {q:row.querySelector('.qty').value.trim(),g:row.querySelector('.grams').value.trim()};}
+function guardarRefeicao(){
+  const reg={};
+  document.querySelectorAll('.food-row').forEach(row=>{
+    const v=inputsAlimento(row);
+    if(v.q||v.g)reg[row.dataset.food]=v;
+  });
+  dados.refeicoes[dados.selecionada]=reg;
+}
+function guardarGeral(){
+  dados.peso=document.getElementById('peso').value.trim();
+  dados.novoDia=document.getElementById('novoDia').checked;
+  dados.fechaDia=document.getElementById('fechaDia').checked;
+  dados.atividade={};
+  document.querySelectorAll('.activity-value').forEach(el=>{
+    if(el.value.trim())dados.atividade[el.dataset.act]=el.value.trim();
+  });
+}
+function salvar(){guardarRefeicao();guardarGeral();}
+function preencherRefeicao(){
+  const reg=dados.refeicoes[dados.selecionada]||{};
+  document.querySelectorAll('.food-row').forEach(row=>{
+    const v=reg[row.dataset.food]||{};
+    row.querySelector('.qty').value=v.q||'';
+    row.querySelector('.grams').value=v.g||'';
+  });
+  document.querySelectorAll('input[name="refeicao"]').forEach(el=>{el.checked=el.value===dados.selecionada;});
+}
+function numeroAtivo(item){return Boolean(item&&(item.q||item.g));}
+function textoItem(item,nome){
+  const a=[];
+  if(item.q)a.push(item.q+' x');
+  if(item.g)a.push(item.g.toLowerCase().endsWith('g')?item.g:item.g+'g');
+  if(nome)a.push(nome);
+  return a.join(' ');
+}
+function atividadeTexto(){
+  const activities=[];
+  document.querySelectorAll('.activity-row').forEach(row=>{
+    const desc=row.querySelector('.activity-desc').value.trim();
+    const fields=[...row.querySelectorAll('.activity-value')].map(el=>({value:el.value.trim(),unit:el.placeholder.trim()})).filter(x=>x.value);
+    if(!fields.length||!desc)return;
+    if(desc==='5 min de alongamentos'||desc==='Subir e descer 4 andares e meio'){
+      activities.push(fields[0].value+' x '+desc);
+    } else {
+      activities.push(fields.map(x=>x.unit?x.value+' '+x.unit:x.value).join(' ')+' '+desc);
+    }
+  });
+  return activities;
+}
+function apresentar(){
+  salvar();
+  const out=[];
+  const peso=dados.peso;
+  const pesoFmt=peso.toLowerCase().endsWith('kg')?peso:peso+'Kg';
+  if(dados.novoDia){out.push('Novo dia'+(peso?', peso '+pesoFmt:'')+':','');}
+  else if(peso){out.push('Peso: '+pesoFmt,'');}
+  const refeicoes=REFEICOES;
+  refeicoes.forEach(meal=>{
+    const reg=dados.refeicoes[meal]||{};
+    const itens=ALIMENTOS.filter(item=>numeroAtivo(reg[item.id])).map(item=>textoItem(reg[item.id],item.descricao));
+    if(itens.length)out.push(meal+':',itens.join(' ; '),'');
+  });
+  const act=atividadeTexto();
+  if(act.length)out.push('Atividade física registada:',act.join(' ; '),'');
+  if(dados.fechaDia)out.push('Dia terminado, faz o balanço.');
+  document.getElementById('resultado').value=out.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+async function copiarResultado(){
+  const x=document.getElementById('resultado');const t=x.value;
+  if(!t)return;
+  try {await navigator.clipboard.writeText(t);} catch(e){x.focus();x.select();document.execCommand('copy');}
+}
+function limpar(){
+  dados=vazio();
+  document.getElementById('peso').value='';
+  document.getElementById('novoDia').checked=false;
+  document.getElementById('fechaDia').checked=false;
+  document.querySelectorAll('.activity-value').forEach(x=>x.value='');
+  document.getElementById('resultado').value='';
+  preencherRefeicao();
+
+}
+// Inicializar os campos vazios em cada abertura ou atualização da página.
+document.getElementById('peso').value=dados.peso||'';
+document.getElementById('novoDia').checked=!!dados.novoDia;
+document.getElementById('fechaDia').checked=!!dados.fechaDia;
+document.querySelectorAll('.activity-value').forEach(el=>{el.value=(dados.atividade||{})[el.dataset.act]||'';});
+preencherRefeicao();
+document.querySelectorAll('input[name="refeicao"]').forEach(el=>{
+  el.addEventListener('change',()=>{
+    if(!el.checked)return;
+    salvar();dados.selecionada=el.value;preencherRefeicao();
+  });
+});
+document.body.addEventListener('input',el=>{
+  if(el.target.id==='resultado')return;
+  salvar();
+});
+document.body.addEventListener('change',el=>{
+  if(el.target.name==='refeicao')return;
+  salvar();
+});
+</script>
+</body>
+</html>
